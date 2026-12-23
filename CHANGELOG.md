@@ -15,6 +15,12 @@ The compiler has received an overhaul, which includes the following changes:
 - **Meta data** - Meta data, which is stored in `compiled/meta` by default is now always generated,
   whereas previously it was only generated if TypeScript was enabled in the `qx compile` command.
 
+## New features
+
+- Qooxdoo classes can be written as ES6 classes, with the decorators `@qx.decorator.Class`,
+  `@qx.decorator.Property`, `@qx.decorator.Object` and `@qx.decorator.Anno` for what the language
+  does not offer. See [ES6 classes](docs/core/es6_classes.md).
+
 ## Breaking changes
 
 - `qx.tool.compiler.cli.api.AbstractApi#require` (used by a library's `compile.js`) now
@@ -49,6 +55,8 @@ The compiler has received an overhaul, which includes the following changes:
   this mainly affects the `qx.ui.list.*`, `qx.ui.virtual.*`, `qx.ui.treevirtual.*` classes but there are a few more as well.
 
 ## Fixes
+- In build targets, the member of a mixin replaced a member of the same name in the class that
+  includes the mixin. Now the member of the class wins, as it already did in source targets. (#9142)
 - `qx compile --watch` did not pick up a new class when the file that uses it was saved
   before the new class file: it kept warning `Unresolved use of symbol` for the new class
   and left it out of the application until the compiler was restarted.
