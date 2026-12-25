@@ -280,15 +280,5 @@ qx.Class.define("qx.ui.root.Abstract", {
 
   destruct() {
     this.__globalCursorStyleSheet = null;
-  },
-
-  /*
-  *****************************************************************************
-     DEFER
-  *****************************************************************************
-  */
-
-  defer(statics, members) {
-    qx.ui.core.MChildrenHandling.remap(members);
   }
 });
