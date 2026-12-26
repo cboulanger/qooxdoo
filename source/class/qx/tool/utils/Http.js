@@ -36,14 +36,15 @@ qx.Class.define("qx.tool.utils.Http", {
     FETCH_RETRY_DELAY: 1000,
 
     /**
-     * Downloads a URL. Tries again if the connection fails, the server reports a temporary
-     * error, or the content can not be read, for example because an error page was sent instead.
+     * Downloads a URL. Tries again if the connection fails, the server reports an error, or the
+     * content can not be read, for example because an error page was sent instead. Other errors
+     * than 404 can be temporary: GitHub also limits the number of downloads with a status of 403.
      *
      * @param {String} url URL to download
      * @param {(response: Response) => Promise<*>} read reads the content from the response, for
      *  example `response => response.json()`
      * @return {Promise<*>} what `read` returns
-     * @throws {Error} if the last attempt fails, or the server reports a permanent error such as 404
+     * @throws {Error} if the last attempt fails, or the URL does not exist (404)
      */
     async fetch(url, read) {
       const Http = qx.tool.utils.Http;
@@ -58,8 +59,7 @@ qx.Class.define("qx.tool.utils.Http", {
           }
           return await read(response);
         } catch (ex) {
-          const permanent = status >= 400 && status < 500 && status !== 408 && status !== 429;
-          if (permanent || attempt >= Http.FETCH_ATTEMPTS) {
+          if (status === 404 || attempt >= Http.FETCH_ATTEMPTS) {
             throw new Error(`Could not download ${url}: ${ex.message}`, { cause: ex });
           }
         }
