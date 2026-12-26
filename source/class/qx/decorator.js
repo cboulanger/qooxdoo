@@ -21,7 +21,6 @@
  *
  * <pre class='javascript'>
  * &#64;qx.decorator.Class({
- *   name: "myapp.FolderPanel",
  *   include: [qx.locale.MTranslation],
  *   events: { saved: "qx.event.type.Data" }
  * })
@@ -56,16 +55,18 @@
  * </pre>
  *
  * The compiler recognises such a class only if the decorator is written with its full name, as
- * `@qx.decorator.Class({ name: "...", ... })`. Instead of the full `name`, you can give the `namespace`:
- * `@qx.decorator.Class({ namespace: "myapp" }) class FolderPanel` defines `myapp.FolderPanel`.
+ * `@qx.decorator.Class({ ... })`. The name of the class follows from the path of the file, so `name` is
+ * only needed for classes inside of functions, or if the class declaration has another name than the file.
+ * Instead of the full `name`, you can give the `namespace`: `@qx.decorator.Class({ namespace: "myapp" })
+ * class FolderPanel` defines `myapp.FolderPanel`.
  *
  * Things to know:
  *
  * * Every class in the inheritance chain has to have the decorator `Class`.
  * * JavaScript sets up the fields of a class only after `super()` has returned. An apply method which
  *   is called during the constructor of the superclass can not access the private fields yet.
- * * A field hides a property with the same name. Use `refine` to change the initial value of an
- *   inherited property.
+ * * A field must not have the name of a property, because it would hide it. This is an error in debug mode.
+ *   Use `refine` to change the initial value of an inherited property.
  * * A class defined with {@link qx.Class#define} cannot extend an ES6 class.
  */
 qx.Class.define("qx.decorator", {
@@ -77,8 +78,9 @@ qx.Class.define("qx.decorator", {
      * of the class.
      *
      * @param config {Map} the class definition, with the entries
-     *  - `name` {String}: full name of the class, which has to match the path of the file
-     *  - `namespace` {String}: instead of `name`, the namespace to which the name of the ES6 class is added.
+     *  - `name` {String?}: full name of the class, which has to match the path of the file. The compiler
+     *    adds it if it is missing and the ES6 class has the name of the file
+     *  - `namespace` {String?}: instead of `name`, the namespace to which the name of the ES6 class is added.
      *    The compiler replaces it with `name`, so it has to be written in the decorator itself
      *  - `type` {String?}: `"abstract"`, `"singleton"` or `"static"`
      *  - `include` {Mixin|Mixin[]?}

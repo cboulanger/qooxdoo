@@ -6,8 +6,8 @@ constructor, the members and the statics; everything else is added by
 they work in all browsers.
 
 ```javascript
+// source/class/myapp/FolderPanel.js
 @qx.decorator.Class({
-  name: "myapp.FolderPanel",
   include: [qx.locale.MTranslation],
   events: { saved: "qx.event.type.Data" }
 })
@@ -60,8 +60,17 @@ properties, events, bindings, mixins, interfaces and object IDs work as in class
 | `@qx.decorator.Object(id)` | method | an entry in `objects`; the ID is the name of the method by default |
 | `@qx.decorator.Anno(...)` | class, accessor, method | the `@` keys, see [Annotations](annotations.md) |
 
-The compiler recognizes the decorators only by their full names. `name` has to be a string which
-matches the path of the file, like the first argument of `qx.Class.define`.
+The compiler recognizes the decorators only by their full names.
+
+## Name of the class
+
+The full name of the class follows from the path of the file: the class `FolderPanel` in
+`source/class/myapp/FolderPanel.js` is `myapp.FolderPanel`. The ES6 class has to have the same name as
+the file. A class without other settings only needs `@qx.decorator.Class()`.
+
+You can also write the full `name`, a string which matches the path of the file, like the first argument
+of `qx.Class.define`. This is necessary if the ES6 class has another name than the file, and for classes
+which are defined inside of a function.
 
 Instead of `name`, you can give the `namespace`. The name of the ES6 class is added to it, so this
 defines `myapp.FolderPanel` too:
@@ -79,13 +88,16 @@ below it.
 
 ## Differences to `qx.Class.define`
 
-- Every class in the inheritance chain has to have the decorator `@qx.decorator.Class`. An ES6 class
+- Every class that is extended by a class with `@qx.decorator.Class` has to have this decorator too. An ES6 class
   can extend a class defined with `qx.Class.define`, but not the other way round.
 - `this.base(arguments)` does not work, use `super`.
 - JavaScript sets up the fields of a class after `super()` has returned. If the constructor of the
   superclass calls a method which you override, that method can not use the private fields yet.
-- A field hides a property of the same name. To change the initial value of an inherited property,
-  declare it again with `refine: true`.
+- A field must not have the same name as a property, because it would hide the property. In debug mode,
+  this is an error when the first object of the class is created. To change the initial value of an
+  inherited property, declare it again with `refine: true`.
+- Classes without the decorator can be used for small helpers, but they are not registered and have no
+  class name of their own. Fields which hide properties are not reported there.
 - There is no `defer`. Use a static block (`static { ... }`) for code that needs only the class
   itself; it runs after the class has been defined, `this` is the class.
 - Constructors can not be annotated, because JavaScript has no decorators for them.
