@@ -67,7 +67,7 @@ qx.Class.define("qx.test.tool.utils.Http", {
     async testFetchRetriesAfterErrorPage() {
       const { data, requests } = await this.__download([
         { status: 200, body: '<?xml version="1.0"?><Error/>' },
-        { status: 503, body: '<?xml version="1.0"?><Error/>' },
+        { status: 403, body: '<?xml version="1.0"?><Error/>' },
         { status: 200, body: '{"a":1}' }
       ]);
       this.assertEquals(1, data.a);
@@ -80,7 +80,7 @@ qx.Class.define("qx.test.tool.utils.Http", {
       this.assertTrue(error.message.includes("/cache.json: HTTP 503"), error.message);
     },
 
-    async testFetchDoesNotRetryPermanentError() {
+    async testFetchDoesNotRetryMissingUrl() {
       const { error, requests } = await this.__download([{ status: 404, body: "" }]);
       this.assertEquals(1, requests);
       this.assertTrue(error.message.includes("HTTP 404"), error.message);
