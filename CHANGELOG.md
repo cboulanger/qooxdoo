@@ -2,7 +2,8 @@
 
 ## Fixes
 
-
+- In build targets, the member of a mixin replaced a member of the same name in the class that
+  includes the mixin. Now the member of the class wins, as it already did in source targets. (#9142)
 
 # 8.0.0-beta.4
 
@@ -55,8 +56,6 @@ The compiler has received an overhaul, which includes the following changes:
   this mainly affects the `qx.ui.list.*`, `qx.ui.virtual.*`, `qx.ui.treevirtual.*` classes but there are a few more as well.
 
 ## Fixes
-- In build targets, the member of a mixin replaced a member of the same name in the class that
-  includes the mixin. Now the member of the class wins, as it already did in source targets. (#9142)
 - `qx compile --watch` did not pick up a new class when the file that uses it was saved
   before the new class file: it kept warning `Unresolved use of symbol` for the new class
   and left it out of the application until the compiler was restarted.
