@@ -254,7 +254,7 @@ qx.Class.define("qx.tool.compiler.meta.StdClassParser", {
       };
 
       let configPath = getDecoratorArgs(path, "qx.decorator.Class")?.[0];
-      let { className } = Helpers.getNativeClassName(node, configPath?.node);
+      let { className } = Helpers.getNativeClassName(node, configPath?.node, path.parentPath.isProgram() ? this.__expectedClassname : null);
       if (!className) {
         return false;
       }

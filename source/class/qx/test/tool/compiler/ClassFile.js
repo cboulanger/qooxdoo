@@ -240,10 +240,36 @@ qx.Class.define("qx.test.tool.compiler.ClassFile", {
       this.__assertMarker(this.__compileFixture("decoratedClassBase").markerIds, "compiler.baseInNativeClass");
     },
 
-    "test ES6 class with a decorator without a name"() {
+    "test ES6 class without a name that differs from the file"() {
       let { dbClassInfo, markerIds } = this.__compileFixture("decoratedClassNoName");
       this.__assertMarker(markerIds, "compiler.missingNativeClassName");
       this.assertTrue(dbClassInfo.fatalCompileError);
+    },
+
+    "test ES6 class with the name of the file"() {
+      ["DecoratedClassFromFile", "DecoratedClassFromFileEmpty"].forEach(name => {
+        let { classFile, dbClassInfo, markerIds } = this.__compileFixture(name, "deco.names." + name);
+        this.assertJsonEquals([], markerIds);
+        this.assertTrue(!dbClassInfo.fatalCompileError);
+        this.assertEquals("deco.names." + name, classFile.getOuterClassMeta().className);
+      });
+    },
+
+    // Only a class at the top level can take its name from the file
+    "test ES6 class inside of a function without a name"() {
+      let { dbClassInfo, markerIds } = this.__compileFixture("DecoratedClassInner");
+      this.__assertMarker(markerIds, "compiler.missingNativeClassName");
+      this.assertTrue(dbClassInfo.fatalCompileError);
+    },
+
+    async "test ES6 class with the name of the file (meta data)"() {
+      const path = require("path");
+      let dir = path.join("unittest", "compiler");
+      for (let name of ["DecoratedClassFromFile", "DecoratedClassFromFileEmpty"]) {
+        let metaData = await new qx.tool.compiler.meta.StdClassParser().parse(".", "unittest", path.join(dir, name + ".js"));
+        this.assertEquals("compiler." + name, metaData.className);
+        this.assertEquals("qx.core.Object", metaData.superClass);
+      }
     },
 
     "test ES6 class with a namespace"() {

@@ -1,4 +1,23 @@
-# Upcoming
+# Upcoming changes
+
+## New features
+
+- Qooxdoo classes can be written as ES6 classes, with the decorators `@qx.decorator.Class`,
+  `@qx.decorator.Property`, `@qx.decorator.Object` and `@qx.decorator.Anno` for what the language
+  does not offer. The name of the class follows from the path of the file. In debug mode, a field
+  which hides a property is reported as an error. See [ES6 classes](docs/core/es6_classes.md).
+
+## Fixes
+
+- In build targets, the member of a mixin replaced a member of the same name in the class that
+  includes the mixin. Now the member of the class wins, as it already did in source targets. (#9142)
+- `qx.ui.table.Table` shows its rows in the new height when `rowHeight` changes, also when a theme
+  sets it.
+- `qx package` and the installation of missing libraries stopped when a single download from GitHub
+  failed, for example with `Unexpected token '<'`. Such downloads are now tried again, and the error
+  message names the URL and the status.
+
+# 8.0.0-beta.4
 
 ## v8 compiler update
 
@@ -14,12 +33,6 @@ The compiler has received an overhaul, which includes the following changes:
 
 - **Meta data** - Meta data, which is stored in `compiled/meta` by default is now always generated,
   whereas previously it was only generated if TypeScript was enabled in the `qx compile` command.
-
-## New features
-
-- Qooxdoo classes can be written as ES6 classes, with the decorators `@qx.decorator.Class`,
-  `@qx.decorator.Property`, `@qx.decorator.Object` and `@qx.decorator.Anno` for what the language
-  does not offer. See [ES6 classes](docs/core/es6_classes.md).
 
 ## Breaking changes
 
@@ -55,8 +68,6 @@ The compiler has received an overhaul, which includes the following changes:
   this mainly affects the `qx.ui.list.*`, `qx.ui.virtual.*`, `qx.ui.treevirtual.*` classes but there are a few more as well.
 
 ## Fixes
-- In build targets, the member of a mixin replaced a member of the same name in the class that
-  includes the mixin. Now the member of the class wins, as it already did in source targets. (#9142)
 - `qx compile --watch` did not pick up a new class when the file that uses it was saved
   before the new class file: it kept warning `Unresolved use of symbol` for the new class
   and left it out of the application until the compiler was restarted.
@@ -268,8 +279,6 @@ The compiler has received an overhaul, which includes the following changes:
 
 ## Fixes
 
-- `qx.ui.table.Table` shows its rows in the new height when `rowHeight` changes, also when a theme
-  sets it.
 - Restored `clone()` method in `qx.core.Object` that was accidentally removed. The method has been adapted to work with the new v8 property system.
 - Improved `assertInterface()` to detect and report when parameters are in wrong order. If you accidentally swap the object and interface parameters, you now get a helpful error message explaining the correct usage.
 
