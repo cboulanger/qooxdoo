@@ -20,7 +20,6 @@
  * @ignore(qx.test.deco.*)
  */
 @qx.decorator.Class({
-  name: "qx.test.Decorator",
   include: [qx.dev.unit.MRequirements]
 })
 class Decorator extends qx.dev.unit.TestCase {
@@ -359,6 +358,34 @@ class Decorator extends qx.dev.unit.TestCase {
       Error,
       /Add the decorator @qx.decorator.Class/
     );
+  }
+
+  testNameFromFile() {
+    this.assertEquals("qx.test.Decorator", this.classname);
+    this.assertIdentical(this.constructor, qx.Class.getByName("qx.test.Decorator"));
+  }
+
+  testFieldHidesProperty() {
+    if (!qx.core.Environment.get("qx.debug")) {
+      this.skip("Only checked in debug mode");
+    }
+    const Base = this._defineBase();
+    @qx.decorator.Class({ name: this._name("Hiding") })
+    class Hiding extends Base {
+      size = 5;
+    }
+    // Not only for the first object
+    this.assertException(() => new Hiding(), Error, /the field "size" hides the property/);
+    this.assertException(() => new Hiding(), Error, /the field "size" hides the property/);
+
+    @qx.decorator.Class({ name: this._name("Assigning") })
+    class Assigning extends Base {
+      constructor() {
+        super();
+        this.size = 5;
+      }
+    }
+    this.assertEquals(5, new Assigning().getSize());
   }
 
   testQxClassCannotExtendNativeClass() {
