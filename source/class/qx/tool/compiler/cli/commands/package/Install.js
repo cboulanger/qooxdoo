@@ -26,7 +26,6 @@ const semver = require("semver");
  *  Installs a package
  */
 /**
- * @ignore(fetch)
  * @ignore(Buffer.from)
  */
 qx.Class.define("qx.tool.compiler.cli.commands.package.Install", {
@@ -226,13 +225,7 @@ qx.Class.define("qx.tool.compiler.cli.commands.package.Install", {
      * @param {number} options.strip - Number of directory levels to strip
      */
     async __downloadAndExtract(url, destination, options = {}) {
-      const response = await fetch(url);
-
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-      }
-
-      const arrayBuffer = await response.arrayBuffer();
+      const arrayBuffer = await qx.tool.utils.Http.fetch(url, response => response.arrayBuffer());
       const buffer = Buffer.from(arrayBuffer);
 
       if (options.extract) {

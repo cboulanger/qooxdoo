@@ -13,6 +13,9 @@
   includes the mixin. Now the member of the class wins, as it already did in source targets. (#9142)
 - `qx.ui.table.Table` shows its rows in the new height when `rowHeight` changes, also when a theme
   sets it.
+- `qx package` and the installation of missing libraries stopped when a single download from GitHub
+  failed, for example with `Unexpected token '<'`. Such downloads are now tried again, and the error
+  message names the URL and the status.
 
 # 8.0.0-beta.4
 
