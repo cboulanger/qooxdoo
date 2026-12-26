@@ -867,12 +867,15 @@ qx.Bootstrap.define("qx.Class", {
         let instance = Reflect.construct(nativeClass, args, target);
         if (qx.core.Environment.get("qx.debug")) {
           if (target === clazz && !clazz.$$fieldsChecked) {
-            clazz.$$fieldsChecked = true;
             Object.keys(instance).forEach(key => {
               if (Object.prototype.hasOwnProperty.call(instance.$$allProperties, key)) {
-                console.warn(`${classname}: the field "${key}" hides the property of the same name`);
+                throw new Error(
+                  `${classname}: the field "${key}" hides the property of the same name. ` +
+                    "To change its initial value, use @qx.decorator.Property({ refine: true, init: ... })."
+                );
               }
             });
+            clazz.$$fieldsChecked = true;
           }
         }
         qx.Class.__finishConstruct(instance, clazz, args);
