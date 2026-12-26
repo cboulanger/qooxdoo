@@ -2,7 +2,9 @@
 
 ## Fixes
 
-
+- `qx package` and the installation of missing libraries stopped when a single download from GitHub
+  failed, for example with `Unexpected token '<'`. Such downloads are now tried again, and the error
+  message names the URL and the status.
 
 # 8.0.0-beta.4
 
